@@ -89,8 +89,8 @@ export function diff(oldObject, newObject, basePath = "") {
   return diffObjects(oldObject, newObject, basePath);
 }
 
-const arrayIndexPattern = /^(0|[1-9]\d*)$/;
-const invalidPointerEscapePattern = /~(?:[^01]|$)/;
+const arrayIndexPattern = /^(?:0|[1-9]\d*)$/u;
+const invalidPointerEscapePattern = /~(?:[^01]|$)/u;
 
 function arrayIndex(array, segment, allowAdd = false) {
   if (allowAdd && segment === "-") {
