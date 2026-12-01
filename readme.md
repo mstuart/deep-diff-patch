@@ -50,7 +50,7 @@ Each operation has the shape `{op, path, value?}` where:
 - `path` uses JSON Pointer format ([RFC 6901](https://tools.ietf.org/html/rfc6901)): `/key/nested/0`
 - `value` is present for `add` and `replace` operations
 
-Recursively compares nested objects and arrays (by index).
+Recursively compares nested objects and arrays by index. Array diffs are positional, not a shortest edit script: prepending an element can produce replacements for the existing indices followed by an addition, rather than a single insertion. Applying the resulting operations still reconstructs the updated array.
 
 ### patch(object, operations)
 

@@ -378,3 +378,16 @@ test("diff/patch round-trips a top-level array losing several trailing items", (
   const newArray = ["a"];
   t.deepEqual(patch(oldArray, diff(oldArray, newArray)), newArray);
 });
+
+test("array diffs compare positions when an element is prepended", (t) => {
+  const original = ["b", "c"];
+  const updated = ["a", "b", "c"];
+  const operations = diff(original, updated);
+  t.deepEqual(operations, [
+    { op: "replace", path: "/0", value: "a" },
+    { op: "replace", path: "/1", value: "b" },
+    { op: "add", path: "/2", value: "c" },
+  ]);
+  t.deepEqual(patch(original, operations), updated);
+  t.deepEqual(original, ["b", "c"]);
+});
