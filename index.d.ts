@@ -16,7 +16,7 @@ export interface Operation {
 }
 
 /**
-Compute a minimal diff between two objects.
+Compute a diff between two objects. Arrays are compared by index, so the result is not necessarily the shortest array edit script.
 
 @param oldObject - The original object.
 @param newObject - The object to compare against `oldObject`.
