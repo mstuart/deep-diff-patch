@@ -1,19 +1,55 @@
 <div align="center">
-  <img src="docs/assets/logo.svg" alt="deep-diff-patch — Compute a minimal JSON-serializable diff between objects and apply it as a patch" width="720">
+  <img
+    src="docs/assets/logo.svg"
+    alt="deep-diff-patch — Compute a minimal JSON-serializable diff between objects and apply it as a patch"
+    width="720"
+  >
 </div>
 
-<p align="center"><strong>Compute a minimal JSON-serializable diff between objects and apply it as a patch</strong></p>
+<p align="center">
+  <strong
+    >Compute a minimal JSON-serializable diff between objects and apply it as a
+    patch</strong
+  >
+</p>
 
 <p align="center">
-  <a href="https://github.com/mstuart/deep-diff-patch/actions/workflows/main.yml"><img src="https://github.com/mstuart/deep-diff-patch/actions/workflows/main.yml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
-  <a href="https://www.npmjs.com/package/deep-diff-patch"><img src="https://img.shields.io/npm/v/deep-diff-patch?label=npm" alt="npm"></a>
-  <a href="https://deepwiki.com/mstuart/deep-diff-patch"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a>
-  <a href="https://socket.dev/npm/package/deep-diff-patch"><img src="https://socket.dev/api/badge/npm/package/deep-diff-patch" alt="Socket"></a>
-  <img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node 20+">
+  <a
+    href="https://github.com/mstuart/deep-diff-patch/actions/workflows/main.yml"
+    ><img
+      src="https://github.com/mstuart/deep-diff-patch/actions/workflows/main.yml/badge.svg"
+      alt="CI"
+    ></a
+  >
+  <a href="LICENSE"
+    ><img
+      src="https://img.shields.io/badge/license-MIT-blue.svg"
+      alt="License: MIT"
+    ></a
+  >
+  <a href="https://www.npmjs.com/package/deep-diff-patch"
+    ><img
+      src="https://img.shields.io/npm/v/deep-diff-patch?label=npm"
+      alt="npm"
+    ></a
+  >
+  <a href="https://deepwiki.com/mstuart/deep-diff-patch"
+    ><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a
+  >
+  <a href="https://socket.dev/npm/package/deep-diff-patch"
+    ><img
+      src="https://socket.dev/api/badge/npm/package/deep-diff-patch"
+      alt="Socket"
+    ></a
+  >
+  <img
+    src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg"
+    alt="Node 20+"
+  >
 </p>
 
 ---
+
 ## Install
 
 ```sh
@@ -23,10 +59,10 @@ npm install deep-diff-patch
 ## Usage
 
 ```js
-import {diff, patch} from 'deep-diff-patch';
+import { diff, patch } from "deep-diff-patch";
 
-const oldObject = {name: 'Alice', age: 30, city: 'NYC'};
-const newObject = {name: 'Alice', age: 31, email: 'alice@test.com'};
+const oldObject = { name: "Alice", age: 30, city: "NYC" };
+const newObject = { name: "Alice", age: 31, email: "alice@test.com" };
 
 const operations = diff(oldObject, newObject);
 //=> [
@@ -46,6 +82,7 @@ const result = patch(oldObject, operations);
 Returns an array of operations describing the changes from `oldObject` to `newObject`.
 
 Each operation has the shape `{op, path, value?}` where:
+
 - `op` is `'add'`, `'remove'`, or `'replace'`
 - `path` uses JSON Pointer format ([RFC 6901](https://tools.ietf.org/html/rfc6901)): `/key/nested/0`
 - `value` is present for `add` and `replace` operations

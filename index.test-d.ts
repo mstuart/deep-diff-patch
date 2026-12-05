@@ -1,5 +1,6 @@
 import { expectError, expectType } from "tsd";
-import { applyPatch, diff, type Operation, patch } from "./index.js";
+import type { Operation } from "./index.js";
+import { applyPatch, diff, patch } from "./index.js";
 
 expectType<Operation[]>(diff({ a: 1 }, { a: 2 }));
 expectType<Operation[]>(diff({}, { a: 1 }));
