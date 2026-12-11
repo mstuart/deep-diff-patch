@@ -20,7 +20,7 @@ Compute a diff between two objects. Arrays are compared by index, so the result 
 
 @param oldObject - The original object.
 @param newObject - The object to compare against `oldObject`.
-@param basePath - Base path prefix for JSON Pointer paths.
+@param basePath - JSON Pointer to the subtree in the containing document. Supply an already escaped pointer.
 @returns An array of JSON Patch operations.
 
 @example
