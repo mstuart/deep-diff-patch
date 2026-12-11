@@ -89,6 +89,22 @@ Each operation has the shape `{op, path, value?}` where:
 
 Recursively compares nested objects and arrays by index. Array diffs are positional, not a shortest edit script: prepending an element can produce replacements for the existing indices followed by an addition, rather than a single insertion. Applying the resulting operations still reconstructs the updated array.
 
+Use `basePath` to diff a subtree and apply the operations to its containing
+document. Pass a JSON Pointer with each segment already escaped, for example
+`/settings/theme`. The default empty pointer makes operations relative to
+the supplied values.
+
+```js
+const before = { settings: { theme: { contrast: "normal" } } };
+const operations = diff(
+  before.settings.theme,
+  { contrast: "high" },
+  "/settings/theme"
+);
+patch(before, operations);
+//=> {settings: {theme: {contrast: 'high'}}}
+```
+
 ### patch(object, operations)
 
 Applies an array of operations to a deep clone of `object` and returns the new object. The input is never mutated.

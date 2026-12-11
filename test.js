@@ -1,6 +1,26 @@
 import test from "ava";
 import { applyPatch, diff, patch } from "./index.js";
 
+test("a subtree diff uses the supplied JSON Pointer in the containing document", (t) => {
+  const before = { "app/settings": { color: { contrast: "normal" } } };
+  const operations = diff(
+    before["app/settings"].color,
+    { contrast: "high" },
+    "/app~1settings/color"
+  );
+
+  t.deepEqual(operations, [
+    {
+      op: "replace",
+      path: "/app~1settings/color/contrast",
+      value: "high",
+    },
+  ]);
+  t.deepEqual(patch(before, operations), {
+    "app/settings": { color: { contrast: "high" } },
+  });
+});
+
 test("patch values cannot mutate the input or the reusable patch", (t) => {
   for (const op of ["add", "replace"]) {
     const original = { nested: { value: 1 }, target: null };
