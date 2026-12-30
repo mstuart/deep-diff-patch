@@ -13,8 +13,7 @@ function canRecurse(oldValue, newValue) {
   );
 }
 
-function diffArrays(oldArray, newArray, basePath) {
-  const operations = [];
+function diffArrays(oldArray, newArray, basePath, operations) {
   const sharedLength = Math.min(oldArray.length, newArray.length);
 
   // Compare the overlapping prefix and append any new trailing elements.
@@ -29,7 +28,7 @@ function diffArrays(oldArray, newArray, basePath) {
 
     const oldValue = oldArray[index];
     if (canRecurse(oldValue, newValue)) {
-      operations.push(...diff(oldValue, newValue, path));
+      collectDiff(oldValue, newValue, path, operations);
     } else if (oldValue !== newValue) {
       operations.push({ op: "replace", path, value: newValue });
     }
@@ -44,12 +43,9 @@ function diffArrays(oldArray, newArray, basePath) {
       path: `${basePath}/${escapeJsonPointer(index)}`,
     });
   }
-
-  return operations;
 }
 
-function diffObjects(oldObject, newObject, basePath) {
-  const operations = [];
+function diffObjects(oldObject, newObject, basePath, operations) {
   const oldKeys = Object.keys(oldObject);
   const newKeys = Object.keys(newObject);
 
@@ -60,7 +56,7 @@ function diffObjects(oldObject, newObject, basePath) {
       const oldValue = oldObject[key];
       const newValue = newObject[key];
       if (canRecurse(oldValue, newValue)) {
-        operations.push(...diff(oldValue, newValue, path));
+        collectDiff(oldValue, newValue, path, operations);
       } else if (oldValue !== newValue) {
         operations.push({ op: "replace", path, value: newValue });
       }
@@ -77,16 +73,20 @@ function diffObjects(oldObject, newObject, basePath) {
     const path = `${basePath}/${escapeJsonPointer(key)}`;
     operations.push({ op: "remove", path });
   }
+}
 
-  return operations;
+function collectDiff(oldObject, newObject, basePath, operations) {
+  if (Array.isArray(oldObject) && Array.isArray(newObject)) {
+    diffArrays(oldObject, newObject, basePath, operations);
+  } else {
+    diffObjects(oldObject, newObject, basePath, operations);
+  }
 }
 
 export function diff(oldObject, newObject, basePath = "") {
-  if (Array.isArray(oldObject) && Array.isArray(newObject)) {
-    return diffArrays(oldObject, newObject, basePath);
-  }
-
-  return diffObjects(oldObject, newObject, basePath);
+  const operations = [];
+  collectDiff(oldObject, newObject, basePath, operations);
+  return operations;
 }
 
 const arrayIndexPattern = /^(?:0|[1-9]\d*)$/u;
