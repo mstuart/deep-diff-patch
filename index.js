@@ -52,7 +52,7 @@ function diffObjects(oldObject, newObject, basePath, operations) {
   for (const key of newKeys) {
     const path = `${basePath}/${escapeJsonPointer(key)}`;
 
-    if (Object.hasOwn(oldObject, key)) {
+    if (Object.prototype.propertyIsEnumerable.call(oldObject, key)) {
       const oldValue = oldObject[key];
       const newValue = newObject[key];
       if (canRecurse(oldValue, newValue)) {
@@ -66,7 +66,7 @@ function diffObjects(oldObject, newObject, basePath, operations) {
   }
 
   for (const key of oldKeys) {
-    if (Object.hasOwn(newObject, key)) {
+    if (Object.prototype.propertyIsEnumerable.call(newObject, key)) {
       continue;
     }
 

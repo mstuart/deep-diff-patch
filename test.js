@@ -411,3 +411,19 @@ test("array diffs compare positions when an element is prepended", (t) => {
   t.deepEqual(patch(original, operations), updated);
   t.deepEqual(original, ["b", "c"]);
 });
+
+test("diff tracks nested properties becoming enumerable or hidden", (t) => {
+  const oldObject = {
+    nested: Object.defineProperty({ removed: 2 }, "added", { value: 1 }),
+  };
+  const newObject = {
+    nested: Object.defineProperty({ added: 1 }, "removed", { value: 2 }),
+  };
+
+  const operations = diff(oldObject, newObject);
+  t.deepEqual(operations, [
+    { op: "add", path: "/nested/added", value: 1 },
+    { op: "remove", path: "/nested/removed" },
+  ]);
+  t.deepEqual(patch(oldObject, operations), { nested: { added: 1 } });
+});
